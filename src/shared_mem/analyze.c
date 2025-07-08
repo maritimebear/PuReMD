@@ -1070,6 +1070,23 @@ void Analysis( reax_system *system, control_params *control,
     steps = data->step - data->prev_steps;
 
     /****** Molecular Analysis ******/
+    if ( control->molec_anal && steps == 1 )
+    {
+        // Print molecules on the first step
+        if ( control->molec_anal == FRAGMENTS )
+        {
+            /* discover molecules */
+            Analyze_Fragments( system, control, data, workspace, lists,
+                    out_control->mol, 0 );
+            /* discover fragments without the ignored atoms */
+            if ( control->num_ignored )
+            {
+                Analyze_Fragments( system, control, data, workspace, lists,
+                        out_control->ign, 1 );
+            }
+        }
+    }
+
     if ( control->molec_anal
             && steps % control->freq_molec_anal == 0 )
     {
