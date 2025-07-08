@@ -3101,6 +3101,11 @@ int32_t GMRES( const static_storage * const workspace, const control_params * co
         simulation_data * const data, const sparse_matrix * const H, const real * const b,
         const real tol, real * const x, const int32_t fresh_pre )
 {
+    // TODO: Remove after testing
+    if (data->step == 1) {
+        fprintf( stdout, "Solver: GMRES\n" );
+    }
+
     int32_t i, j, k, itr, N, g_j, g_itr;
     real cc, tmp1, tmp2, temp, bnorm, g_bnorm;
     real t_start, t_ortho, t_pa, t_spmv, t_ts, t_vops;
@@ -3310,6 +3315,11 @@ int32_t GMRES_HouseHolder( const static_storage * const workspace,
         const sparse_matrix * const H, const real * const b, real tol,
         real * const x, const int32_t fresh_pre )
 {
+    // TODO: Remove after testing
+    if (data->step == 1) {
+        fprintf( stdout, "Solver: GMRES_Householder\n" );
+    }
+
     int32_t i, j, k, itr, N, g_j, g_itr;
     real cc, tmp1, tmp2, temp, bnorm, g_bnorm;
     real v[10000], z[control->cm_solver_restart + 2][10000], w[control->cm_solver_restart + 2];
@@ -3554,6 +3564,11 @@ int32_t CG( const static_storage * const workspace, const control_params * const
         simulation_data * const data, const sparse_matrix * const H, const real * const b,
         const real tol, real * const x, const int32_t fresh_pre )
 {
+    // TODO: Remove after testing
+    if (data->step == 1) {
+        fprintf( stdout, "Solver: CG\n" );
+    }
+
     int32_t i, g_itr, N;
     real tmp, alpha, beta, bnorm, g_bnorm, rnorm, g_rnorm;
     real *d, *r, *p, *z;
@@ -3675,6 +3690,11 @@ int32_t BiCGStab( const static_storage * const workspace, const control_params *
         simulation_data * const data, const sparse_matrix * const H, const real * const b,
         const real tol, real * const x, const int32_t fresh_pre )
 {
+    // TODO: Remove after testing
+    if (data->step == 1) {
+        fprintf( stdout, "Solver: BiCGStab\n" );
+    }
+
     int32_t i, g_itr, N;
     real tmp, alpha, beta, omega, sigma, rho, rho_old, rnorm, g_rnorm, bnorm, g_bnorm, g_omega, g_rho;
     real t_start, t_pa, t_spmv, t_vops;
@@ -3857,6 +3877,11 @@ int32_t SDM( const static_storage * const workspace, const control_params * cons
          simulation_data * const data, const sparse_matrix * const H, const real * const b,
          const real tol, real * const x, const int32_t fresh_pre )
 {
+    // TODO: Remove after testing
+    if (data->step == 1) {
+        fprintf( stdout, "Solver: SDM\n" );
+    }
+
     int32_t i, g_itr, N;
     real tmp, alpha, bnorm, g_bnorm;
     real sig, g_sig;

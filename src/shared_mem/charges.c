@@ -1375,6 +1375,11 @@ static void QEq( reax_system * const system, control_params * const control,
         simulation_data * const data, static_storage * const workspace,
         const output_controls * const out_control, int32_t realloc )
 {
+    // TODO: Remove after testing
+    if (data->step == 1) {
+        fprintf( stdout, "Charge method: QEq\n" );
+    }
+
     int32_t iters, refactor;
 
     refactor = is_refactoring_step( control, data );
@@ -1492,6 +1497,11 @@ static void EE( reax_system * const system, control_params * const control,
         simulation_data * const data, static_storage * const workspace,
         const output_controls * const out_control, int32_t realloc )
 {
+    // TODO: Remove after testing
+    if (data->step == 1) {
+        fprintf( stdout, "Charge method: EE\n" );
+    }
+
     int32_t iters, refactor;
 
     refactor = is_refactoring_step( control, data );
@@ -1593,6 +1603,11 @@ static void ACKS2( reax_system * const system, control_params * const control,
         simulation_data * const data, static_storage * const workspace,
         const output_controls * const out_control, int32_t realloc )
 {
+    // TODO: Remove after testing
+    if (data->step == 1) {
+        fprintf( stdout, "Charge method: ACKS2\n" );
+    }
+
     int32_t iters, refactor;
 
     refactor = is_refactoring_step( control, data );
