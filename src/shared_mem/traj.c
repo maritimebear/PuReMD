@@ -634,9 +634,12 @@ int32_t Append_xyz_Frame( reax_system *system, control_params *control,
 
     for ( i = 0; i < system->N; ++i )
     {
-        out_control->write( out_control->trj, "%3s %10.5f %10.5f %10.5f\n",
+        out_control->write( out_control->trj, "%3s %10.5f %10.5f %10.5f %12.6e %12.6e %12.6e %12.6e\n",
                 system->reax_param.sbp[ system->atoms[i].type ].name,
-                system->atoms[i].x[0], system->atoms[i].x[1], system->atoms[i].x[2] );
+                system->atoms[i].x[0], system->atoms[i].x[1], system->atoms[i].x[2],
+                system->atoms[i].v[0], system->atoms[i].v[1], system->atoms[i].v[2], // print atomic velocities
+                system->atoms[i].q // print atomic charges
+                );
     }
 
     fflush( out_control->trj );
