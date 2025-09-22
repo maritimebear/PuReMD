@@ -1376,8 +1376,10 @@ static void QEq( reax_system * const system, control_params * const control,
         const output_controls * const out_control, int32_t realloc )
 {
     // TODO: Remove after testing
-    if (data->step == 1) {
+    if (data->step == 0) {
         fprintf( stdout, "Charge method: QEq\n" );
+        print_preconditioner( control->cm_solver_pre_comp_type );
+        print_solver( control->cm_solver_type );
     }
 
     int32_t iters, refactor;
@@ -1498,8 +1500,10 @@ static void EE( reax_system * const system, control_params * const control,
         const output_controls * const out_control, int32_t realloc )
 {
     // TODO: Remove after testing
-    if (data->step == 1) {
+    if (data->step == 0) {
         fprintf( stdout, "Charge method: EE\n" );
+        print_preconditioner( control->cm_solver_pre_comp_type );
+        print_solver( control->cm_solver_type );
     }
 
     int32_t iters, refactor;
@@ -1604,8 +1608,10 @@ static void ACKS2( reax_system * const system, control_params * const control,
         const output_controls * const out_control, int32_t realloc )
 {
     // TODO: Remove after testing
-    if (data->step == 1) {
+    if (data->step == 0) {
         fprintf( stdout, "Charge method: ACKS2\n" );
+        print_preconditioner( control->cm_solver_pre_comp_type );
+        print_solver( control->cm_solver_type );
     }
 
     int32_t iters, refactor;

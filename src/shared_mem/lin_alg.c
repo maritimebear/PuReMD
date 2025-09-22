@@ -3101,10 +3101,6 @@ int32_t GMRES( const static_storage * const workspace, const control_params * co
         simulation_data * const data, const sparse_matrix * const H, const real * const b,
         const real tol, real * const x, const int32_t fresh_pre )
 {
-    // TODO: Remove after testing
-    if (data->step == 1) {
-        fprintf( stdout, "Solver: GMRES\n" );
-    }
 
     int32_t i, j, k, itr, N, g_j, g_itr;
     real cc, tmp1, tmp2, temp, bnorm, g_bnorm;
@@ -3315,10 +3311,6 @@ int32_t GMRES_HouseHolder( const static_storage * const workspace,
         const sparse_matrix * const H, const real * const b, real tol,
         real * const x, const int32_t fresh_pre )
 {
-    // TODO: Remove after testing
-    if (data->step == 1) {
-        fprintf( stdout, "Solver: GMRES_Householder\n" );
-    }
 
     int32_t i, j, k, itr, N, g_j, g_itr;
     real cc, tmp1, tmp2, temp, bnorm, g_bnorm;
@@ -3564,10 +3556,6 @@ int32_t CG( const static_storage * const workspace, const control_params * const
         simulation_data * const data, const sparse_matrix * const H, const real * const b,
         const real tol, real * const x, const int32_t fresh_pre )
 {
-    // TODO: Remove after testing
-    if (data->step == 1) {
-        fprintf( stdout, "Solver: CG\n" );
-    }
 
     int32_t i, g_itr, N;
     real tmp, alpha, beta, bnorm, g_bnorm, rnorm, g_rnorm;
@@ -3690,10 +3678,6 @@ int32_t BiCGStab( const static_storage * const workspace, const control_params *
         simulation_data * const data, const sparse_matrix * const H, const real * const b,
         const real tol, real * const x, const int32_t fresh_pre )
 {
-    // TODO: Remove after testing
-    if (data->step == 1) {
-        fprintf( stdout, "Solver: BiCGStab\n" );
-    }
 
     int32_t i, g_itr, N;
     real tmp, alpha, beta, omega, sigma, rho, rho_old, rnorm, g_rnorm, bnorm, g_bnorm, g_omega, g_rho;
@@ -3877,10 +3861,6 @@ int32_t SDM( const static_storage * const workspace, const control_params * cons
          simulation_data * const data, const sparse_matrix * const H, const real * const b,
          const real tol, real * const x, const int32_t fresh_pre )
 {
-    // TODO: Remove after testing
-    if (data->step == 1) {
-        fprintf( stdout, "Solver: SDM\n" );
-    }
 
     int32_t i, g_itr, N;
     real tmp, alpha, bnorm, g_bnorm;
@@ -4018,4 +3998,60 @@ real condest( const sparse_matrix * const L, const sparse_matrix * const U )
     sfree( e, __FILE__, __LINE__ );
 
     return c;
+}
+
+void print_preconditioner( uint32_t enum_val ) {
+    // Print name of preconditioner depending on enum value
+    switch ( enum_val) {
+        case NONE_PC:
+            fprintf( stdout, "Preconditioner: none\n" );
+            break;
+        case JACOBI_PC:
+            fprintf( stdout, "Preconditioner: Jacobi\n" );
+            break;
+        case ICHOLT_PC:
+            fprintf( stdout, "Preconditioner: ICHOLT\n" );
+            break;
+        case ILUT_PC:
+            fprintf( stdout, "Preconditioner: ILUT\n" );
+            break;
+        case ILUTP_PC:
+            fprintf( stdout, "Preconditioner: ILUTP\n" );
+            break;
+        case FG_ILUT_PC:
+            fprintf( stdout, "Preconditioner: FG_ILUT\n" );
+            break;
+        case SAI_PC:
+            fprintf( stdout, "Preconditioner: SAI\n" );
+            break;
+        default:
+            fprintf( stdout, "[ERROR] Unrecognized preconditioner computation method (%d). Terminating...\n", enum_val );
+            exit ( INVALID_INPUT );
+            break;
+    }
+}
+
+void print_solver( uint32_t enum_val ) {
+    // Print name of linear solver depending on enum value
+    switch ( enum_val ) {
+        case GMRES_S:
+            fprintf( stdout, "Solver: GMRES\n" );
+            break;
+        case GMRES_H_S:
+            fprintf( stdout, "Solver: GMRES_HouseHolder\n" );
+            break;
+        case CG_S:
+            fprintf( stdout, "Solver: CG\n" );
+            break;
+        case SDM_S:
+            fprintf( stdout, "Solver: SDM\n" );
+            break;
+        case BiCGStab_S:
+            fprintf( stdout, "Solver: BiCGStab\n" );
+            break;
+        default:
+            fprintf( stdout, "[ERROR] Unrecognized solver selection (%d). Terminating...\n", enum_val );
+            exit ( INVALID_INPUT );
+            break;
+    }
 }

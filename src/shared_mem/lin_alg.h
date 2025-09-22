@@ -110,5 +110,7 @@ int32_t SDM( const static_storage * const, const control_params * const,
 
 real condest( const sparse_matrix * const, const sparse_matrix * const );
 
+void print_preconditioner( uint32_t );
+void print_solver( uint32_t );
 
 #endif
