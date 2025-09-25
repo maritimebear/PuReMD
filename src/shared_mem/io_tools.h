@@ -55,6 +55,10 @@ void Print_Sparse_Matrix( sparse_matrix* );
 
 void Print_Sparse_Matrix2( sparse_matrix*, char*, char* );
 
+void Print_Sparse_Matrix3( sparse_matrix*, char*, char* );
+
+void Print_Vector (real*, uint32_t, char*, char* );
+
 void Read_Sparse_Matrix2( sparse_matrix *, char * );
 
 void Read_Permutation_Matrix( uint32_t *, char * );

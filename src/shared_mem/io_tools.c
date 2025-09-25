@@ -705,22 +705,32 @@ void Output_Results( reax_system *system, control_params *control,
 void Print_Linear_System( reax_system *system, control_params *control,
         static_storage *workspace, int32_t step )
 {
-    int32_t i, j;
     char fname[100];
-    sparse_matrix *H;
-    FILE *out;
+    // Print RHS vector
+    snprintf( fname, 100, "rhs.%d", step );
+    Print_Vector( workspace->b_s, system->N_cm, fname, "w" );
 
-    snprintf( fname, 100, "%.*s.state%10d.out", 79, control->sim_name, step );
-    out = sfopen( fname, "w", __FILE__, __LINE__ );
+    // Print sparse matrix
+    snprintf( fname, 100, "sparse_matrix.%d", step );
+    Print_Sparse_Matrix3( &workspace->H, fname, "w" );
 
-    for ( i = 0; i < system->N_cm; i++ )
-        fprintf( out, "%6d%2d%24.15e%24.15e%24.15e%24.15e%24.15e%24.15e%24.15e\n",
-                 workspace->orig_id[i], system->atoms[i].type,
-                 system->atoms[i].x[0], system->atoms[i].x[1],
-                 system->atoms[i].x[2],
-                 workspace->s[0][i], workspace->b_s[i],
-                 workspace->t[0][i], workspace->b_t[i]  );
-    sfclose( out, __FILE__, __LINE__ );
+
+    // int32_t i, j;
+    // char fname[100];
+    // sparse_matrix *H;
+    // FILE *out;
+
+    // snprintf( fname, 100, "%.*s.state%10d.out", 79, control->sim_name, step );
+    // out = sfopen( fname, "w", __FILE__, __LINE__ );
+
+    // for ( i = 0; i < system->N_cm; i++ )
+    //     fprintf( out, "%6d%2d%24.15e%24.15e%24.15e%24.15e%24.15e%24.15e%24.15e\n",
+    //              workspace->orig_id[i], system->atoms[i].type,
+    //              system->atoms[i].x[0], system->atoms[i].x[1],
+    //              system->atoms[i].x[2],
+    //              workspace->s[0][i], workspace->b_s[i],
+    //              workspace->t[0][i], workspace->b_t[i]  );
+    // sfclose( out, __FILE__, __LINE__ );
 
     // snprintf( fname, 100, "x2_%d", step );
     // out = sfopen( fname, "w", __FILE__, __LINE__ );
@@ -728,51 +738,51 @@ void Print_Linear_System( reax_system *system, control_params *control,
     // fprintf( out, "%g\n", workspace->s_t[i+system->N] );
     // sfclose( out, __FILE__, __LINE__ );
 
-    snprintf( fname, 100, "%.*s.H%10d.out", 83, control->sim_name, step );
-    out = sfopen( fname, "w", __FILE__, __LINE__ );
-    H = &workspace->H;
+    // snprintf( fname, 100, "%.*s.H%10d.out", 83, control->sim_name, step );
+    // out = sfopen( fname, "w", __FILE__, __LINE__ );
+    // H = &workspace->H;
 
-    for ( i = 0; i < system->N_cm; ++i )
-    {
-        for ( j = H->start[i]; j < H->start[i + 1] - 1; ++j )
-        {
-            fprintf( out, "%6d%6d %24.15e\n",
-                     workspace->orig_id[i], workspace->orig_id[H->j[j]],
-                     H->val[j] );
+    // for ( i = 0; i < system->N_cm; ++i )
+    // {
+    //     for ( j = H->start[i]; j < H->start[i + 1] - 1; ++j )
+    //     {
+    //         fprintf( out, "%6d%6d %24.15e\n",
+    //                  workspace->orig_id[i], workspace->orig_id[H->j[j]],
+    //                  H->val[j] );
 
-            fprintf( out, "%6d%6d %24.15e\n",
-                     workspace->orig_id[H->j[j]], workspace->orig_id[i],
-                     H->val[j] );
-        }
-        // the diagonal entry
-        fprintf( out, "%6d%6d %24.15e\n",
-                 workspace->orig_id[i], workspace->orig_id[i], H->val[j] );
-    }
+    //         fprintf( out, "%6d%6d %24.15e\n",
+    //                  workspace->orig_id[H->j[j]], workspace->orig_id[i],
+    //                  H->val[j] );
+    //     }
+    //     // the diagonal entry
+    //     fprintf( out, "%6d%6d %24.15e\n",
+    //              workspace->orig_id[i], workspace->orig_id[i], H->val[j] );
+    // }
 
-    sfclose( out, __FILE__, __LINE__ );
+    // sfclose( out, __FILE__, __LINE__ );
 
-    snprintf( fname, 100, "%.*s.H_sp%10d.out", 80, control->sim_name, step );
-    out = sfopen( fname, "w", __FILE__, __LINE__ );
-    H = &workspace->H_sp;
+    // snprintf( fname, 100, "%.*s.H_sp%10d.out", 80, control->sim_name, step );
+    // out = sfopen( fname, "w", __FILE__, __LINE__ );
+    // H = &workspace->H_sp;
 
-    for ( i = 0; i < system->N_cm; ++i )
-    {
-        for ( j = H->start[i]; j < H->start[i + 1] - 1; ++j )
-        {
-            fprintf( out, "%6d%6d %24.15e\n",
-                     workspace->orig_id[i], workspace->orig_id[H->j[j]],
-                     H->val[j] );
+    // for ( i = 0; i < system->N_cm; ++i )
+    // {
+    //     for ( j = H->start[i]; j < H->start[i + 1] - 1; ++j )
+    //     {
+    //         fprintf( out, "%6d%6d %24.15e\n",
+    //                  workspace->orig_id[i], workspace->orig_id[H->j[j]],
+    //                  H->val[j] );
 
-            fprintf( out, "%6d%6d %24.15e\n",
-                     workspace->orig_id[H->j[j]], workspace->orig_id[i],
-                     H->val[j] );
-        }
-        // the diagonal entry
-        fprintf( out, "%6d%6d %24.15e\n",
-                 workspace->orig_id[i], workspace->orig_id[i], H->val[j] );
-    }
+    //         fprintf( out, "%6d%6d %24.15e\n",
+    //                  workspace->orig_id[H->j[j]], workspace->orig_id[i],
+    //                  H->val[j] );
+    //     }
+    //     // the diagonal entry
+    //     fprintf( out, "%6d%6d %24.15e\n",
+    //              workspace->orig_id[i], workspace->orig_id[i], H->val[j] );
+    // }
 
-    sfclose( out, __FILE__, __LINE__ );
+    // sfclose( out, __FILE__, __LINE__ );
 
     /*snprintf( fname, 100, "%.*s.b_s%10d", 84, control->sim_name, step );
       out = sfopen( fname, "w", __FILE__, __LINE__ );
@@ -795,16 +805,26 @@ void Print_Charges( reax_system *system, control_params *control,
     char fname[100];
     FILE *fout;
 
-    snprintf( fname, 100, "%.*s.q%010d", 87, control->sim_name, step );
+    // snprintf( fname, 100, "%.*s.q%010d", 87, control->sim_name, step );
+    // fout = sfopen( fname, "w", __FILE__, __LINE__ );
+
+    // for ( i = 0; i < system->N; ++i )
+    // {
+    //     fprintf( fout, "%6d%12.7f%12.7f%12.7f\n",
+    //              workspace->orig_id[i],
+    //              workspace->s[0][i], workspace->t[0][i], system->atoms[i].q );
+    // }
+
+    // sfclose( fout, __FILE__, __LINE__ );
+
+    snprintf( fname, 100, "charges.%d", step );
     fout = sfopen( fname, "w", __FILE__, __LINE__ );
 
     for ( i = 0; i < system->N; ++i )
     {
-        fprintf( fout, "%6d%12.7f%12.7f%12.7f\n",
-                 workspace->orig_id[i],
-                 workspace->s[0][i], workspace->t[0][i], system->atoms[i].q );
+        // fprintf( fout, "%12.7f\n", system->atoms[i].q );
+        fprintf( fout, "%24.15e\n", system->atoms[i].q );
     }
-
     sfclose( fout, __FILE__, __LINE__ );
 }
 
@@ -872,6 +892,49 @@ void Print_Sparse_Matrix2( sparse_matrix *A, char *fname, char *mode )
     }
 
     sfclose( f, __FILE__, __LINE__ );
+}
+
+
+void Print_Sparse_Matrix3( sparse_matrix *A, char *fname, char *mode )
+{
+    // Print_Sparse_Matrix2() with zero-indexing, print symmetric entries
+    int32_t i, j;
+    FILE *f;
+
+    if ( mode == NULL )
+    {
+        f = sfopen( fname, "w", __FILE__, __LINE__ );
+    }
+    else
+    {
+        f = sfopen( fname, mode, __FILE__, __LINE__ );
+    }
+
+    for ( i = 0; i < A->n; ++i )
+    {
+        /* off-diagonals */
+        for ( j = A->start[i]; j < A->start[i + 1] - 1; ++j )
+        {
+            fprintf( f, "%6d %6d %24.15f\n", i, A->j[j], A->val[j] );
+            /* print symmetric entry */
+           fprintf( f, "%6d %6d %24.15f\n", A->j[j], i, A->val[j] );
+        }
+
+        /* diagonal */
+        fprintf( f, "%6d %6d %24.15f\n", i, A->j[A->start[i + 1] - 1], A->val[A->start[i + 1] - 1] );
+    }
+
+    sfclose( f, __FILE__, __LINE__ );
+}
+
+
+void Print_Vector( real* vector, uint32_t size, char* fname, char* mode ) {
+    // Print vector to text file
+    FILE *out = sfopen( fname, mode, __FILE__, __LINE__ );
+    for ( uint32_t i = 0; i < size; ++i ) {
+        fprintf( out, "%24.15e\n", vector[i] );
+    }
+    sfclose( out, __FILE__, __LINE__ );
 }
 
 
