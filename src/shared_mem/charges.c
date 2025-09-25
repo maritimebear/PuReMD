@@ -29,6 +29,7 @@
 #include "lin_alg.h"
 #include "tool_box.h"
 #include "vector.h"
+#include "io_tools.h"
 
 #if defined(HAVE_TENSORFLOW)
   #include "tensorflow/c/c_api.h"
@@ -1625,7 +1626,7 @@ static void ACKS2( reax_system * const system, control_params * const control,
         Compute_Preconditioner_ACKS2( system, control, data, workspace, realloc );
     }
 
-//   Print_Linear_System( system, control, workspace, data->step );
+  Print_Linear_System( system, control, workspace, data->step );
 
     switch ( control->cm_init_guess_type )
     {
@@ -1716,6 +1717,13 @@ static void ACKS2( reax_system * const system, control_params * const control,
     data->timing.cm_solver_iters += iters;
 
     Calculate_Charges_ACKS2( system, workspace );
+
+    // Print solution from linear solver to compare against charges vector
+    char fname_soln[100];
+    snprintf( fname_soln, 100, "solution.%d", data->step );
+    Print_Vector( workspace->s[0], system->N_cm, fname_soln, "w" );
+
+    Print_Charges( system, control, workspace, data->step );
 }
 
 
