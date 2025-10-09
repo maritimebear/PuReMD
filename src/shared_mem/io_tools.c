@@ -823,7 +823,7 @@ void Print_Charges( reax_system *system, control_params *control,
     for ( i = 0; i < system->N; ++i )
     {
         // fprintf( fout, "%12.7f\n", system->atoms[i].q );
-        fprintf( fout, "%24.15e\n", system->atoms[i].q );
+        fprintf( fout, "%24.15f\n", system->atoms[i].q );
     }
     sfclose( fout, __FILE__, __LINE__ );
 }
@@ -932,7 +932,7 @@ void Print_Vector( real* vector, uint32_t size, char* fname, char* mode ) {
     // Print vector to text file
     FILE *out = sfopen( fname, mode, __FILE__, __LINE__ );
     for ( uint32_t i = 0; i < size; ++i ) {
-        fprintf( out, "%24.15e\n", vector[i] );
+        fprintf( out, "%24.15f\n", vector[i] );
     }
     sfclose( out, __FILE__, __LINE__ );
 }
